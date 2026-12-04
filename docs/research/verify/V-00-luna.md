@@ -1,34 +1,32 @@
 # V-00 smoke test — GPT-6 Luna
 
-**Date read:** 2026-12-04 UTC
+**Date:** 2026-12-04 UTC
 
 ## Question
 
-Can the Luna worker checkout read the `ops` instructions and run the required tools?
+Can the Luna worker checkout read the current `ops` instructions and run the required tools?
 
 ## Answer
 
-Partially. `git show origin/ops:AGENTS.md` works, and the worker branch was created. Git is 2.43.0 and Python is 3.12.3. Node is 18.19.1, which does not meet the required Node 24.x. `pnpm -v` failed with a WSL socket error. `git fetch origin ops` failed because `.git/FETCH_HEAD` was read-only, so the `origin/ops` ref could not be refreshed during this smoke test.
+Yes. Node 24.23.0 is available from the configured `~/.nvm` path, all required version commands succeed, and `git show origin/ops:AGENTS.md` succeeds. Codex reports version 0.174.0; it also warns that it cannot create PATH aliases because the file system is read-only.
 
 ## Exact outputs
 
 - Model: GPT-6 Luna (Codex CLI session model).
 - `rtk git --version` — exit 0: `git version 2.43.0`
-- `rtk node -v` — exit 0: `v18.19.1`
-- `rtk pnpm -v` — exit 1: `<3>WSL (3 - ) ERROR: UtilBindVsockAnyPort:317: socket failed 1`
+- `rtk sh -c 'command -v node'` — exit 0: `/home/matthew-a/.nvm/versions/node/v24.23.0/bin/node`
+- `rtk node -v` — exit 0: `v24.23.0`
+- `rtk pnpm -v` — exit 0: `12.26.0`
 - `rtk python3 --version` — exit 0: `Python 3.12.3`
-- `rtk git show origin/ops:AGENTS.md` — exit 0; printed the AGENTS.md contents.
-- `rtk git fetch origin ops` — failed: `error: cannot open '.git/FETCH_HEAD': Read-only file system`
-- `rtk codex --version` — exit 0: `codex-cli 0.174.0` (also warned it could not create PATH aliases because the file system was read-only).
+- `rtk git fetch origin` — exit 0: `ok fetched (1 new refs)`
+- `rtk git show origin/ops:AGENTS.md | head -5` — exit 0; output began with `# AGENTS.md: rules for every AI on the TenMon team` and the next four lines of the file.
+- `rtk codex --version` — exit 0: `codex-cli 0.174.0`; warning: `proceeding, even though we could not create PATH aliases: Read-only file system (os error 30)`.
 
-The available `origin/ops` ref was `6040a776692c31befe7da89c959f870db835af26` when checked. The worker branch `w/luna/V-00` was created from the available `origin/main` ref.
+## Source
 
-## Sources
-
-- Repository `origin/ops:AGENTS.md` and `origin/ops:docs/PLAN.md`, read 2026-12-04 UTC. `git show origin/ops:AGENTS.md` was successful; the fetch failed, so freshness against the remote is unverified.
+- `origin/ops:AGENTS.md`, read 2026-12-04 UTC; `git show` succeeded after fetching origin.
 
 ## Failures / unverified
 
-- Node 24.x is unavailable in this environment.
-- `pnpm` could not run because of the WSL socket error.
-- Latest remote `ops` state is **UNVERIFIED** because fetch could not update the ref.
+- First run was outside the launcher (Node 18); superseded.
+- No required check failed. The Codex PATH-alias warning is recorded above.
