@@ -25,3 +25,4 @@ Thumbs.db
 
 # private notes (never commit; see AGENTS.md rule 5)
 private/
+video/out/
