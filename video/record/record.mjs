@@ -10,7 +10,8 @@ const origin = "https://tenmon-pink.vercel.app";
 const lengths = {S01:18,S02:23,S03:23,S04:13,S05:28,S06:28,S07:20,S08:18,S09:18,S10:13};
 const id = process.argv[2];
 if (!Object.hasOwn(lengths,id)) throw Error("Pass a clip ID S01 through S10");
-const basename = id === "S06" && !process.argv.includes("--create-once") ? "S06-preview" : id;
+const activityShot = id === "S07" && process.argv.includes("--traction");
+const basename = activityShot ? "S07-traction" : id === "S06" && !process.argv.includes("--create-once") ? "S06-preview" : id;
 const out = fileURLToPath(new URL("../out/",import.meta.url));
 await mkdir(out,{recursive:true});
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || chromium.executablePath(), headless:true});
@@ -32,6 +33,18 @@ async function begin(){
   await capture.resume();await wait(1050);
 }
 async function shot(){
+  if(activityShot){
+    await visit("/markets");
+    const activity=page.getByRole("region",{name:"Market activity"});
+    const counted=activity.locator("summary");
+    await pointer.frame(activity,340);
+    await begin();
+    await pointer.hover(activity.locator(".mx-metrics"));await wait(2200);
+    await pointer.click(counted);
+    await activity.locator("details[open]").waitFor();
+    meta.notes.push(await activity.innerText());
+    return;
+  }
   if(id==="S08"){
     await visit("/markets");
     const cards=page.locator(".mx-market-card");

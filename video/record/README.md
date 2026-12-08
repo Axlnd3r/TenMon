@@ -25,3 +25,5 @@ Each run creates `video/out/Sxx.mp4` and an adjacent JSON file with the UTC star
 | S10 | Homepage closing invitation |
 
 Record S08 first while a flag is active. S05 selects a PASS or WARN pool from the live board and prefers a pool over one hour old with high recorded volume. S06 reuses the last S05 pool. To use a particular board pool for either shot, set `TENMON_CLIP_POOL` to its public address. Production offered 10 minutes, 30 minutes and one hour at capture time. The user selected one hour. The original S06 submission used `node video/record/record.mjs S06 --create-once`. The recorder writes `video/out/S06-attempt.json` before clicking and refuses a second attempt. The default S06 invocation writes the settings preview to `S06-preview.mp4`. Keep the original take for the creation and sizing sequence. S07 ends at the requested five-tUSD quote preview.
+
+For the S07 traction cutaway, run `node video/record/record.mjs S07 --traction`. It records the live activity totals and opens “What is counted” to show the team-wallet exclusion. The output is `S07-traction.mp4`.
