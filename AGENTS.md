@@ -25,8 +25,8 @@ The team (full detail in `docs/TEAM.md`):
 1. The user starts you with one card id. Do only that card.
 2. Work on branch `w/<you>/<card>`. Touch only the files the card lists. If you need anything outside them, stop and say so in your report under "Blocked / needs decision".
 3. Tests first for every function in `packages/core`. Write the failing test, then the code.
-4. Run the card's verification command and keep the raw output.
-5. Your last commit is the report. Its message is `<card>: report`, with this body:
+4. Run the card's verification command and keep the raw output. Run commands plainly, without wrappers that shorten output (for example `rtk`), because notes and reports quote raw output. In anything you commit, write your home directory as `~`, never `/home/<name>`.
+5. Your last commit is the report. Its message is `<card>: report`, **with this body; a report commit without the body is incomplete**:
    ```
    Model: <model>   Date (UTC): <date>
    Files changed:
@@ -77,7 +77,7 @@ Claude merges verify notes into `ops`.
 5. **No attacks on anything we do not own.** Never execute or rehearse a price manipulation against a mainnet pool or a third-party protocol. Attack demos run only on devnet pools and markets we create. Any attack idea against a third-party oracle is an untested hypothesis, handled privately by Claude and the user. Never build or run one unless a Claude-approved card says "local fork only".
 6. **Outward actions need the user's explicit yes:** deploys, posts on X, messages or email, issues or PRs on other repos, form submissions, purchases and paid services. The only push allowed is your own `w/<you>/<card>` branch.
 7. **Math:** cost math in `packages/core` uses `decimal.js` (precision 50). Never use JS `number` for money or reserves. `packages/core` does no I/O.
-8. **Attribution:** every screen that shows CoinGecko data shows "Data: CoinGecko" with a link, following CoinGecko's attribution guide.
+8. **Attribution:** every screen that shows CoinGecko data shows "Data provided by CoinGecko" linked to https://www.coingecko.com/en/api (the API license wording; see DECISIONS 2026-12-04).
 9. **Honesty labels:** keep "approx" on CLMM and DLMM depth until it is exact, "assumed" on the arbitrage close time until it is measured, and "untested hypothesis" on scenario A against any third-party spot-at-read oracle.
 
 ## Tech stack
